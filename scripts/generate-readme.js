@@ -132,7 +132,8 @@ async function main() {
     // ── Generate README ─────────────────────────────────────────────────
     console.log("Generating README...");
 
-    const content = refined.generate(data);
+    // Work-log text can mention local folders; publish them as portable ~/ paths.
+    const content = refined.generate(data).replace(/\/Users\/[^/\s`'"]+\//g, "~/");
 
     // ── Write output file ───────────────────────────────────────────────
     fs.writeFileSync("README.md", content);
